@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Cartes Linky TIC — banc d'essai</title>
+<style>body{background:#0e110f;font-family:system-ui,sans-serif;margin:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,420px));gap:16px;align-items:start}pre{grid-column:1/-1;color:#9fb;font-size:12px}:root{--card-background-color:#1c1c1c;--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--secondary-background-color:#282828;--divider-color:rgba(225,225,225,.12);--primary-color:#03a9f4}</style>
+<pre id="log"></pre>
+<script src="../linky-tic-cards.js"></script>
+<script>
+const log = (t) => (document.getElementById("log").textContent += t + "\n");
+const P = "sensor.linky_tic_";
+const base = {
+  consommation_aujourd_hui: 8.757, consommation_aujourd_hui_hc: 7.041, consommation_aujourd_hui_hp: 1.716, cout_aujourd_hui: 1.4111,
+  consommation_ce_mois: 195.387, cout_ce_mois: 39.15, mensualite_statut: "Dépassement", ecart_avec_la_mensualite: 24.37,
+  couleur_tempo_aujourd_hui: "BLANC", couleur_tempo_demain: "ROUGE", jours_bleus_restants: 214, jours_blancs_restants: 26, jours_rouges_restants: 18,
+  tarif_en_cours: "HP BLANC", prix_du_kwh_en_cours: 0.1921, puissance_apparente: 1240, puissance_souscrite: 6, puissance_max_aujourd_hui: 2380,
+  offre_du_compteur: "TEMPO", cout_cette_annee: 676.92, consommation_cette_annee: 3959.6,
+  index_injection: 4312.6, production_injectee_aujourd_hui: 4.8, production_injectee_hier: 7.7, production_injectee_ce_mois: 62.0,
+  production_injectee_annee_de_contrat: 1031.4, revenu_de_la_production_ce_mois: 7.87, revenu_de_la_production_annee_de_contrat: 130.89, tarif_de_rachat: 0.1269,
+};
+const etats = (o = {}) => { const s = {}; for (const [k, v] of Object.entries({ ...base, ...o })) s[P + k] = { entity_id: P + k, state: String(v), attributes: {}, last_changed: new Date().toISOString() };
+  s[P + "production_injectee_aujourd_hui"].attributes = { annee_debut: "2026-07-15" };
+  s["sensor.onduleur_energie"] = { state: "9876", attributes: {} }; return s; };
+const profil = [0.4,0.35,0.3,0.3,0.35,0.5,1.4,2.2,1.6,0.9,0.8,1.0,1.5,1.1,0.8,0.7,0.9,1.3,2.4,2.8,2.1,1.5,1.9,1.2];
+function callWS(m) {
+  const out = {}, debut = new Date(m.start_time), fin = new Date(m.end_time);
+  for (const id of m.statistic_ids) {
+    const l = [];
+    if (m.period === "hour") for (let t = new Date(debut); t < fin; t = new Date(t.getTime() + 3600e3)) {
+      const h = t.getHours(), hc = h < 6 || h >= 22, veille = t < new Date(new Date().setHours(0,0,0,0));
+      let v = profil[h] * (veille ? 1.1 : 0.95);
+      const ok = id.includes("conso_base") || (id.endsWith("_hc") && hc) || (id.endsWith("_hp") && !hc);
+      const coul = id.includes("blanc") ? (veille ? 1 : (h < 6 ? 0 : 1)) : id.includes("bleu") ? (veille ? 0 : (h < 6 ? 1 : 0)) : id.includes("rouge") ? 0 : 1;
+      if (id.startsWith("linky_tic:")) { if (ok && coul) l.push({ start: t.getTime(), change: v }); }
+      else l.push({ start: t.getTime(), change: id.includes("onduleur") ? (h > 8 && h < 17 ? 1.6 : 0) : (h > 9 && h < 16 ? 0.6 : 0) });
+    }
+    if (m.period === "day" || m.period === "month") for (let t = new Date(debut); t < fin; t = new Date(t.getTime() + 86400e3)) {
+      const j = (t - new Date(t.getFullYear(), 0, 0)) / 864e5, s = Math.max(0, Math.sin((j - 80) / 365 * 2 * Math.PI) * 0.5 + 0.55);
+      const v = s * 12 * (0.4 + ((j * 37) % 11) / 10);
+      l.push({ start: t.getTime(), change: id.includes("onduleur") ? v * 2.2 : v });
+    }
+    out[id] = l;
+  }
+  return Promise.resolve(out);
+}
+const hass = (o) => ({ states: etats(o), callWS, themes: { darkMode: true }, language: "fr" });
+const ajouter = (type, cfg, o) => { const el = document.createElement(type); el.setConfig(cfg); document.body.appendChild(el); el.hass = hass(o); return el; };
+ajouter("linky-tic-journee-card", { titre: "Ma journée (Tempo)" });
+ajouter("linky-tic-journee-card", { titre: "Heures creuses", option: "HC" }, { tarif_en_cours: "HP", prix_du_kwh_en_cours: 0.2146, offre_du_compteur: "H PLEINE/CREUSE" });
+ajouter("linky-tic-journee-card", { titre: "Base", option: "BASE", theme: "ha" }, { tarif_en_cours: "BASE", prix_du_kwh_en_cours: 0.1952, offre_du_compteur: "BASE" });
+ajouter("linky-tic-solaire-card", { production_entity: "sensor.onduleur_energie", cout_installation: 6500, mise_en_service: "2024-05-10" });
+ajouter("linky-tic-solaire-card", { titre: "Sans onduleur ni coût" });
+const vide = document.createElement("linky-tic-solaire-card"); vide.setConfig({}); document.body.appendChild(vide);
+vide.hass = { states: {}, callWS, themes: {} };
+log("cartes : " + window.customCards.map((c) => c.type).join(", "));
+</script>
