@@ -13,7 +13,7 @@
  */
 
 (() => {
-const CARD_VERSION = "0.1.3";
+const CARD_VERSION = "0.1.4";
 const LOGO = "data:image/webp;base64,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";
 const PREFIXE = "sensor.linky_tic_";
 
@@ -30,9 +30,9 @@ const jourIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2
 const debutStat = (p) => new Date(typeof p.start === "number" ? p.start : Date.parse(p.start));
 
 const COULEURS_TEMPO = {
-  BLEU: { lib: "Bleu", fond: "rgba(58,134,224,.22)", texte: "#8cc0f5" },
-  BLANC: { lib: "Blanc", fond: "rgba(220,225,230,.18)", texte: "#e4e8ec" },
-  ROUGE: { lib: "Rouge", fond: "rgba(239,75,75,.22)", texte: "#ff9f9f" },
+  BLEU: { lib: "Bleu", fond: "var(--lt-bleu-f)", texte: "var(--lt-bleu-t)" },
+  BLANC: { lib: "Blanc", fond: "var(--lt-blanc-f)", texte: "var(--lt-blanc-t)" },
+  ROUGE: { lib: "Rouge", fond: "var(--lt-rouge-f)", texte: "var(--lt-rouge-t)" },
 };
 // Séries horaires publiées par Linky TIC (statistiques linky_tic:conso_…) selon l'option du compteur
 const SERIES = {
@@ -46,7 +46,7 @@ const SERIES = {
 };
 const optionDe = (ngtf) => {
   const t = String(ngtf || "").toUpperCase();
-  if (/TEMPO|BBR/.test(t)) return "TEMPO";
+  if (/TEMPO|BBR|BLEU|BLANC|ROUGE/.test(t)) return "TEMPO";
   if (/BASE/.test(t)) return "BASE";
   if (/CREUSE|PLEINE|\bHC|\bHP/.test(t)) return "HC";
   return null;
@@ -57,9 +57,15 @@ const STYLE = `
 ha-card { overflow: hidden; }
 .c { padding: 16px 18px; font-size: 13px; color: var(--lt-texte); background: var(--lt-fond); border-radius: var(--ha-card-border-radius, 16px); }
 .th-linky { --lt-fond: radial-gradient(120% 80% at 0% 0%, #1d2a20 0%, #131815 60%); --lt-texte: #e8efe9; --lt-doux: #8fa394;
-  --lt-tuile: rgba(255,255,255,.04); --lt-bord: rgba(126,224,131,.16); --lt-accent: #7ee083; --lt-piste: rgba(255,255,255,.07); }
+  --lt-tuile: rgba(255,255,255,.04); --lt-bord: rgba(126,224,131,.16); --lt-accent: #7ee083; --lt-piste: rgba(255,255,255,.07);
+  --lt-bleu-f: rgba(58,134,224,.22); --lt-bleu-t: #8cc0f5; --lt-blanc-f: rgba(220,225,230,.18); --lt-blanc-t: #e4e8ec;
+  --lt-rouge-f: rgba(239,75,75,.22); --lt-rouge-t: #ff9f9f; }
 .th-ha { --lt-fond: var(--ha-card-background, var(--card-background-color)); --lt-texte: var(--primary-text-color); --lt-doux: var(--secondary-text-color);
-  --lt-tuile: var(--secondary-background-color); --lt-bord: var(--divider-color); --lt-accent: var(--primary-color); --lt-piste: var(--divider-color); }
+  --lt-tuile: var(--secondary-background-color); --lt-bord: var(--divider-color); --lt-accent: var(--primary-color); --lt-piste: var(--divider-color);
+  /* Couleurs Tempo mêlées à la couleur du texte : plus foncées sur un thème clair, plus claires sur un thème sombre */
+  --lt-bleu-f: rgba(58,134,224,.18); --lt-bleu-t: color-mix(in srgb, #3a86e0 65%, var(--primary-text-color));
+  --lt-blanc-f: color-mix(in srgb, var(--primary-text-color) 10%, transparent); --lt-blanc-t: var(--primary-text-color);
+  --lt-rouge-f: rgba(239,75,75,.18); --lt-rouge-t: color-mix(in srgb, #ef4b4b 65%, var(--primary-text-color)); }
 .ent { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
 .marque { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .marque img { width: 34px; height: 34px; flex: none; }
@@ -78,6 +84,7 @@ ha-card { overflow: hidden; }
 svg text { font-family: inherit; }
 .vide { padding: 8px 0; color: var(--lt-doux); }
 .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+[role="button"]:focus-visible { outline: 2px solid var(--lt-accent); outline-offset: 2px; border-radius: 8px; }
 .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 `;
 
@@ -86,46 +93,76 @@ svg text { font-family: inherit; }
 class CarteLinkyTic extends HTMLElement {
   setConfig(config) {
     this._config = { prefixe: PREFIXE, theme: "linky", ...(config || {}) };
+    // Nouvelle configuration (option, préfixe…) : relire les statistiques sans attendre
+    this._charge = 0;
+    this._suivis = null;
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
-      this.shadowRoot.addEventListener("click", (ev) => {
-        const el = ev.target.closest?.("[data-ent]");
-        if (!el?.dataset.ent) return;
-        const e = new Event("hass-more-info", { bubbles: true, composed: true });
-        e.detail = { entityId: el.dataset.ent };
-        this.dispatchEvent(e);
-      });
+      this.shadowRoot.addEventListener("click", (ev) => this._ouvrir(ev));
+      this.shadowRoot.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") this._ouvrir(ev); });
     }
+    if (this._hass) this._actualiser?.();
     this._rendre();
   }
 
   set hass(hass) {
+    const ancien = this._hass;
     this._hass = hass;
     this._actualiser?.();
+    // Redessiner seulement si une entité affichée a changé, et au moins chaque minute (heure en cours)
+    if (ancien && this._suivis?.size && Date.now() - this._rendu < 60 * 1000
+      && [...this._suivis].every((e) => ancien.states[e] === hass.states[e])) return;
     this._rendre();
+  }
+
+  /** Clic ou touche Entrée / Espace sur un élément lié à une entité : fiche « plus d'infos ». */
+  _ouvrir(ev) {
+    const el = ev.target.closest?.("[data-ent]");
+    if (!el?.dataset.ent) return;
+    if (ev.type === "keydown") ev.preventDefault();
+    const e = new Event("hass-more-info", { bubbles: true, composed: true });
+    e.detail = { entityId: el.dataset.ent };
+    this.dispatchEvent(e);
+  }
+
+  /** Dessine la carte (méthode _dessiner de chaque carte), en notant les entités lues. */
+  _rendre() {
+    if (!this.shadowRoot || !this._config) return;
+    this._suivis = new Set();
+    this._rendu = Date.now();
+    this._dessiner();
+    for (const el of this.shadowRoot.querySelectorAll("[data-ent]")) {
+      if (!el.dataset.ent) continue;
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+    }
   }
 
   /** Entité Linky TIC : préfixe + suffixe (identifiants créés par la découverte MQTT de l'add-on). */
   id(suffixe) {
     const p = this._config.prefixe || PREFIXE;
+    let trouve = null;
     for (const d of ["sensor", "binary_sensor"]) {
       const eid = p.replace(/^sensor\./, `${d}.`) + suffixe;
-      if (this._hass?.states[eid]) return eid;
+      this._suivis?.add(eid);
+      if (!trouve && this._hass?.states[eid]) trouve = eid;
     }
-    return p + suffixe;
+    return trouve || p + suffixe;
   }
   st(suffixe) { return this._hass?.states[this.id(suffixe)]; }
   num(suffixe) { const v = parseFloat(this.st(suffixe)?.state); return Number.isFinite(v) ? v : null; }
   txt(suffixe) { const s = this.st(suffixe)?.state; return s && s !== "unknown" && s !== "unavailable" ? s : null; }
-  numEntite(eid) { const v = parseFloat(this._hass?.states[eid]?.state); return Number.isFinite(v) ? v : null; }
+  numEntite(eid) { this._suivis?.add(eid); const v = parseFloat(this._hass?.states[eid]?.state); return Number.isFinite(v) ? v : null; }
 
+  /** Statistiques de Home Assistant ; null si l'appel échoue. */
   async statistiques(ids, debut, periode) {
     if (!this._hass?.callWS || !ids.length) return {};
     try {
       return await this._hass.callWS({ type: "recorder/statistics_during_period", start_time: debut.toISOString(),
         end_time: new Date().toISOString(), statistic_ids: ids, period: periode, types: ["change"] }) || {};
     } catch (e) {
-      return {};
+      console.warn("Linky TIC : statistiques indisponibles", e);
+      return null;
     }
   }
 
@@ -135,6 +172,8 @@ class CarteLinkyTic extends HTMLElement {
   }
 
   getCardSize() { return 6; }
+  // Tableaux en sections : toute la largeur par défaut, la moitié au minimum, hauteur selon le contenu
+  getGridOptions() { return { columns: 12, min_columns: 6 }; }
 }
 
 /* ------------------------------------------------------------ carte « Ma journée » */
@@ -154,40 +193,83 @@ class LinkyTicJourneeCard extends CarteLinkyTic {
   }
 
   option() {
-    return this._config.option || optionDe(this.txt("offre_du_compteur")) || "TEMPO";
+    const lue = optionDe(this.txt("offre_du_compteur")) || optionDe(this.txt("tarif_en_cours"));
+    this._optionDevinee = !this._config.option && !lue;
+    return this._config.option || lue || "BASE";
   }
 
   _actualiser() {
-    const maintenant = Date.now();
-    if (this._charge && maintenant - this._charge < 5 * 60 * 1000) return;
+    const maintenant = Date.now(), t0 = minuit().getTime();
+    if (this._charge && maintenant - this._charge < 5 * 60 * 1000 && this._chargeT0 === t0) return;
     this._charge = maintenant;
+    this._chargeT0 = t0;
     const opt = this.option(), series = SERIES[opt];
-    const hier = new Date(minuit().getTime() - 86400000);
-    this.statistiques(series.map((s) => `linky_tic:conso_${s.id}`), hier, "hour").then((r) => {
-      const t0 = minuit().getTime();
+    // Sept jours : aujourd'hui et hier pour le ruban, toute la semaine pour repérer les heures creuses
+    this.statistiques(series.map((s) => `linky_tic:conso_${s.id}`), new Date(t0 - 7 * 86400000), "hour").then((r) => {
+      if (!r) {
+        this._charge = Date.now() - 4 * 60 * 1000; // nouvel essai dans une minute
+        this._heures = { opt, t0, erreur: true };
+        this._rendre();
+        return;
+      }
+      const t1 = t0 - 86400000;
       const jour = Array.from({ length: 24 }, () => ({})), veille = Array.from({ length: 24 }, () => ({}));
+      const hc = Array(24).fill(false);
+      let vu = false;
       for (const s of series) {
         for (const p of r[`linky_tic:conso_${s.id}`] || []) {
-          const d = debutStat(p), v = Number(p.change) || 0, h = d.getHours();
-          (d.getTime() >= t0 ? jour : veille)[h][s.id] = ((d.getTime() >= t0 ? jour : veille)[h][s.id] || 0) + v;
+          vu = true;
+          const d = debutStat(p), t = d.getTime(), v = Number(p.change) || 0, h = d.getHours();
+          if (s.hc && v > 0) hc[h] = true;
+          const cible = t >= t0 ? jour : t >= t1 ? veille : null;
+          if (cible) cible[h][s.id] = (cible[h][s.id] || 0) + v;
         }
       }
-      this._heures = { opt, jour, veille };
+      // Une ou deux heures sans consommation entre deux heures creuses sont creuses aussi
+      for (const L of [1, 2]) {
+        for (let h = 0; h < 24; h++) {
+          const trou = Array.from({ length: L }, (_, k) => (h + k) % 24);
+          if (hc[(h + 23) % 24] && hc[(h + L) % 24] && trou.every((x) => !hc[x])) for (const x of trou) hc[x] = true;
+        }
+      }
+      this._heures = { opt, t0, jour, veille, hc, vide: !vu };
       this._rendre();
     });
   }
 
+  /** Statistiques horaires d'aujourd'hui prêtes, null sinon (chargement, autre option, veille de minuit…). */
+  _heuresPretes(opt) {
+    const H = this._heures;
+    return H && !H.erreur && !H.vide && H.opt === opt && H.t0 === minuit().getTime() ? H : null;
+  }
+
+  /** Nombre d'heures depuis minuit déjà compilées dans les statistiques (la dernière l'est quelques minutes après). */
+  _compilees(H) {
+    let n = 0;
+    for (let h = 0; h < new Date().getHours(); h++) if (Object.keys(H.jour[h]).length) n = h + 1;
+    return n;
+  }
+
   _ruban(opt) {
-    const series = SERIES[opt], H = this._heures;
-    if (!H || H.opt !== opt) return `<div class="vide">Chargement des statistiques horaires…</div>`;
+    const series = SERIES[opt], H0 = this._heures;
+    if (H0?.opt === opt && H0.t0 === minuit().getTime()) {
+      if (H0.erreur) return `<div class="vide">Statistiques horaires indisponibles pour le moment (nouvel essai dans une minute).</div>`;
+      if (H0.vide) return `<div class="vide">Aucune statistique horaire <code>linky_tic:conso_…</code> pour cette option tarifaire. Vérifiez l'option <code>publier_statistiques</code> de l'add-on, ou l'option tarifaire de la carte.</div>`;
+    }
+    const H = this._heuresPretes(opt);
+    if (!H) return `<div class="vide">Chargement des statistiques horaires…</div>`;
     const tot = (o) => series.reduce((a, s) => a + (o[s.id] || 0), 0);
-    const max = Math.max(0.5, ...H.jour.map(tot), ...H.veille.map(tot));
+    // Heures pas encore dans les statistiques, jusqu'à maintenant : estimées d'après la consommation du jour
+    const hNow = new Date().getHours(), n = this._compilees(H);
+    const auj = this.num("consommation_aujourd_hui");
+    const estim = auj !== null ? Math.max(0, auj - H.jour.reduce((a, o) => a + tot(o), 0)) : 0;
+    const estimH = estim / (hNow - n + 1);
+    const max = Math.max(0.5, ...H.jour.map(tot), ...H.veille.map(tot), estimH);
     const W = 340, B = 70, l = W / 24, ech = (v) => (v / max) * (B - 6);
     const maint = new Date().getHours() + new Date().getMinutes() / 60;
-    let s = "";
-    // Heures creuses : celles où une série HC a compté de l'énergie (aujourd'hui ou hier)
-    const hc = (h) => series.some((x) => x.hc && ((H.jour[h][x.id] || 0) > 0 || (H.veille[h][x.id] || 0) > 0));
-    for (let h = 0; h < 24; h++) if (opt !== "BASE" && hc(h)) s += `<rect x="${h * l}" y="0" width="${l}" height="${B}" fill="var(--lt-piste)"/>`;
+    let s = `<defs><pattern id="lt-hachure" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="var(--lt-accent)" opacity=".6"/></pattern></defs>`;
+    // Heures creuses : celles où une série HC a compté de l'énergie dans la semaine
+    for (let h = 0; h < 24; h++) if (opt !== "BASE" && H.hc[h]) s += `<rect x="${h * l}" y="0" width="${l}" height="${B}" fill="var(--lt-piste)"/>`;
     for (let h = 0; h < 24; h++) {
       let y = B;
       for (const x of series) {
@@ -200,27 +282,32 @@ class LinkyTicJourneeCard extends CarteLinkyTic {
       const vh = tot(H.veille[h]);
       if (vh > 0) s += `<line x1="${h * l + 2}" x2="${(h + 1) * l - 2}" y1="${B - ech(vh)}" y2="${B - ech(vh)}" stroke="var(--lt-doux)" stroke-width="1.5" stroke-dasharray="3 2"><title>Hier ${h} h · ${kwh(vh)} kWh</title></line>`;
     }
+    const enCours = estim >= 0.005;
+    if (enCours) {
+      const hh = ech(estimH);
+      s += `<rect x="${n * l + 1.5}" y="${B - hh}" width="${(hNow - n + 1) * l - 3}" height="${hh}" rx="2" fill="url(#lt-hachure)"><title>${n} h – maintenant · ${kwh(estim)} kWh (estimation, pas encore dans les statistiques)</title></rect>`;
+    }
     s += `<line x1="${maint * l}" x2="${maint * l}" y1="0" y2="${B + 2}" stroke="var(--lt-texte)" stroke-width="1.5" stroke-dasharray="3 2"/>`;
     for (const h of [0, 6, 12, 18, 24]) s += `<text x="${Math.min(W - 8, Math.max(8, h * l))}" y="${B + 14}" text-anchor="middle" style="font-size:11px;fill:var(--lt-doux)">${h} h</text>`;
     const present = series.filter((x) => H.jour.some((o) => (o[x.id] || 0) > 0));
-    return `<svg viewBox="0 0 ${W} ${B + 18}" width="100%" style="display:block;margin:12px 0 2px">${s}</svg>
-      <div class="leg doux">${present.map((x) => `<span><i style="background:${x.c}"></i>${x.lib}</span>`).join("")}<span data-ent="${this.id("consommation_hier")}" style="cursor:pointer"><svg width="16" height="9" style="vertical-align:-1px;margin-right:4px"><line x1="0" y1="5" x2="16" y2="5" stroke="var(--lt-doux)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Hier : ${opt !== "BASE" && this.num("consommation_hier_hc") !== null && this.num("consommation_hier_hp") !== null
+    return `<svg viewBox="0 0 ${W} ${B + 18}" width="100%" style="display:block;margin:12px 0 2px" role="img" aria-label="Consommation heure par heure aujourd'hui">${s}</svg>
+      <div class="leg doux">${present.map((x) => `<span><i style="background:${x.c}"></i>${x.lib}</span>`).join("")}${enCours ? `<span><i style="background:repeating-linear-gradient(45deg,var(--lt-accent) 0 1.5px,transparent 1.5px 3px)"></i>En cours (estim.)</span>` : ""}<span data-ent="${this.id("consommation_hier")}" style="cursor:pointer"><svg width="16" height="9" style="vertical-align:-1px;margin-right:4px"><line x1="0" y1="5" x2="16" y2="5" stroke="var(--lt-doux)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Hier : ${opt !== "BASE" && this.num("consommation_hier_hc") !== null && this.num("consommation_hier_hp") !== null
         ? `HC ${kwh(this.num("consommation_hier_hc"))} + HP ${kwh(this.num("consommation_hier_hp"))} = ` : ""}${kwh(this.num("consommation_hier"))} kWh${this.num("cout_hier") !== null ? ` · ${eur(this.num("cout_hier"))}` : ""}</span></div>`;
   }
 
-  _comparaison() {
-    const H = this._heures;
+  _comparaison(opt) {
+    const H = this._heuresPretes(opt);
     if (!H) return "";
-    const h = new Date().getHours();
-    const somme = (arr) => arr.slice(0, h).reduce((a, o) => a + Object.values(o).reduce((x, y) => x + y, 0), 0);
+    // Même plage les deux jours : seulement les heures d'aujourd'hui déjà dans les statistiques
+    const n = this._compilees(H);
+    const somme = (arr) => arr.slice(0, n).reduce((a, o) => a + Object.values(o).reduce((x, y) => x + y, 0), 0);
     const a = somme(H.jour), b = somme(H.veille);
-    if (!b || !a) return "";
+    if (!n || !b || !a) return "";
     const p = Math.round(((a - b) / b) * 100);
-    return ` · <span class="${p <= 0 ? "bon" : "mauvais"}">${p > 0 ? "+" : ""}${p} % vs hier de 0 h à ${h} h</span>`;
+    return ` · <span class="${p <= 0 ? "bon" : "mauvais"}">${p > 0 ? "+" : ""}${p} % vs hier de 0 h à ${n} h</span>`;
   }
 
-  _rendre() {
-    if (!this.shadowRoot || !this._config) return;
+  _dessiner() {
     if (!this._hass) { this.shadowRoot.innerHTML = this.enveloppe(`<div class="vide">Linky TIC…</div>`); return; }
     if (!this.st("consommation_aujourd_hui")) {
       this.shadowRoot.innerHTML = this.enveloppe(`<div class="ent"><div class="marque"><img src="${LOGO}" alt=""><div class="titre">${esc(this._config.titre || "Ma journée")}</div></div></div>
@@ -240,14 +327,14 @@ class LinkyTicJourneeCard extends CarteLinkyTic {
     const pic = this.num("puissance_max_aujourd_hui");
     const html = `
       <div class="ent">
-        <div class="marque"><img src="${LOGO}" alt=""><div><div class="titre">${esc(this._config.titre || "Ma journée")}</div><div class="sous">${opt === "TEMPO" ? "Option Tempo" : opt === "HC" ? "Heures creuses" : "Option base"}</div></div></div>
+        <div class="marque"><img src="${LOGO}" alt=""><div><div class="titre">${esc(this._config.titre || "Ma journée")}</div><div class="sous">${opt === "TEMPO" ? "Option Tempo" : opt === "HC" ? "Heures creuses" : "Option base"}${this._optionDevinee ? " (option non lue sur le compteur)" : ""}</div></div></div>
         <div style="text-align:right" data-ent="${this.id("puissance_apparente")}"><div style="font-size:18px;font-weight:500">${va !== null ? `${nf(va, 0)} VA` : "—"}</div>
           <span class="pill" style="${styleTarif}" data-ent="${this.id("prix_du_kwh_en_cours")}">${esc(pTarif)}${prix !== null ? ` · ${nf(prix, 4)} €` : ""}</span></div>
       </div>
       <div data-ent="${this.id("consommation_aujourd_hui")}" style="cursor:pointer">
         <div class="doux">Aujourd'hui, depuis minuit</div>
         <div class="grand">${kwh(this.num("consommation_aujourd_hui"))} <small>kWh</small></div>
-        <div>${eur(this.num("cout_aujourd_hui"))}${this._comparaison()}</div>
+        <div>${eur(this.num("cout_aujourd_hui"))}${this._comparaison(opt)}</div>
       </div>
       ${this._ruban(opt)}
       ${opt !== "BASE" && pc !== null ? `<div style="margin-top:10px"><div class="ligne doux"><span>Heures creuses <b style="color:var(--lt-texte);font-weight:500">${kwh(hc)} kWh</b></span><span>Heures pleines <b style="color:var(--lt-texte);font-weight:500">${kwh(hp)} kWh</b></span></div>
@@ -255,7 +342,7 @@ class LinkyTicJourneeCard extends CarteLinkyTic {
       ${opt === "TEMPO" ? `<div class="tuiles" style="grid-template-columns:1fr 1fr 1.4fr">
         <div class="tuile" data-ent="${this.id("couleur_tempo_aujourd_hui")}"><div class="doux">Aujourd'hui</div>${pill(this.txt("couleur_tempo_aujourd_hui"))}</div>
         <div class="tuile" data-ent="${this.id("couleur_tempo_demain")}"><div class="doux">Demain</div>${pill(this.txt("couleur_tempo_demain"))}</div>
-        <div class="tuile" data-ent="${this.id("jours_rouges_restants")}"><div class="doux">Jours restants</div><div style="font-size:12px;margin-top:3px"><span style="color:#8cc0f5">${nf(this.num("jours_bleus_restants"), 0)} bleus</span> · <span style="color:#e4e8ec">${nf(this.num("jours_blancs_restants"), 0)} blancs</span> · <span style="color:#ff9f9f">${nf(this.num("jours_rouges_restants"), 0)} rouges</span></div></div>
+        <div class="tuile" data-ent="${this.id("jours_rouges_restants")}"><div class="doux">Jours restants</div><div style="font-size:12px;margin-top:3px"><span style="color:var(--lt-bleu-t)">${nf(this.num("jours_bleus_restants"), 0)} bleus</span> · <span style="color:var(--lt-blanc-t)">${nf(this.num("jours_blancs_restants"), 0)} blancs</span> · <span style="color:var(--lt-rouge-t)">${nf(this.num("jours_rouges_restants"), 0)} rouges</span></div></div>
       </div>` : ""}
       <div class="tuiles">
         <div class="tuile" data-ent="${this.id("consommation_ce_mois")}"><div class="doux">Ce mois</div><b>${kwh(this.num("consommation_ce_mois"))} kWh</b><div class="doux">${eur(this.num("cout_ce_mois"))}</div></div>
@@ -308,6 +395,12 @@ class LinkyTicSolaireCard extends CarteLinkyTic {
       this.statistiques(ids, minuit(), "hour"),
       ms && ms < debut ? this.statistiques(ids, ms, "month") : Promise.resolve(null),
     ]).then(([jours, heures, mois]) => {
+      if (!jours) {
+        this._charge = Date.now() - 9 * 60 * 1000; // nouvel essai dans une minute
+        this._stats = { erreur: true };
+        this._rendre();
+        return;
+      }
       const parJour = (id) => { const m = {}; for (const p of jours[id] || []) m[jourIso(debutStat(p))] = (m[jourIso(debutStat(p))] || 0) + (Number(p.change) || 0); return m; };
       const total = (r, id, depuis) => (r?.[id] || []).filter((p) => !depuis || debutStat(p) >= depuis).reduce((a, p) => a + (Number(p.change) || 0), 0);
       this._stats = {
@@ -350,8 +443,7 @@ class LinkyTicSolaireCard extends CarteLinkyTic {
     return `<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(${semaines},1fr);gap:2px">${cases.join("")}</div>`;
   }
 
-  _rendre() {
-    if (!this.shadowRoot || !this._config) return;
+  _dessiner() {
     const titre = esc(this._config.titre || "Tirelire solaire");
     const tete = (droite = "") => `<div class="ent"><div class="marque"><img src="${LOGO}" alt=""><div><div class="titre">${titre}</div><div class="sous">Production injectée et rachat EDF OA</div></div></div>${droite}</div>`;
     if (!this._hass) { this.shadowRoot.innerHTML = this.enveloppe(`<div class="vide">Linky TIC…</div>`); return; }
@@ -422,7 +514,7 @@ class LinkyTicSolaireCard extends CarteLinkyTic {
       <div class="tuiles">${tuiles.join("")}</div>
       ${amort}
       <div class="ligne doux" style="margin:12px 0 6px"><span>365 jours d'injection</span><span>moins <i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#5a4a1c"></i> <i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#d9a332"></i> <i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f5c542"></i> plus</span></div>
-      ${S?.injection ? this._calendrier(S.injection) : `<div class="vide">Chargement des statistiques…</div>`}
+      ${S?.injection ? this._calendrier(S.injection) : `<div class="vide">${S?.erreur ? "Statistiques indisponibles pour le moment (nouvel essai dans une minute)." : "Chargement des statistiques…"}</div>`}
       <div class="ligne doux" style="margin-top:8px"><span data-ent="${this.id("tarif_de_rachat")}" style="cursor:pointer">Tarif de rachat : ${tarif !== null ? `${nf(tarif, 4)} €/kWh` : "à saisir dans Linky TIC"}</span><span>v${CARD_VERSION}</span></div>`;
     this.shadowRoot.innerHTML = this.enveloppe(html);
   }
