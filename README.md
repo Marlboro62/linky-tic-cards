@@ -30,6 +30,12 @@ Cartes du tableau de bord Home Assistant pour l'add-on **[Linky TIC](https://git
 
 La carte **Ma journée** s'adapte à l'option du compteur, lue par l'add-on : **Tempo** (couleurs, six séries), **heures creuses** (HC et HP) ou **base** (une seule série, sans répartition).
 
+| Ma journée | Tirelire solaire |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/Marlboro62/linky-tic-cards/main/images/journee.png" alt="Ma journée" width="300"> | <img src="https://raw.githubusercontent.com/Marlboro62/linky-tic-cards/main/images/solaire.png" alt="Tirelire solaire" width="300"> |
+
+*Aperçus réalisés avec la démo et des valeurs fictives.*
+
 ## Prérequis
 
 - L'add-on **Linky TIC 0.9.2 ou plus récent**, avec :
