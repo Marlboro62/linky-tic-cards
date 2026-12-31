@@ -45,7 +45,10 @@ La carte **Ma journée** s'adapte à l'option du compteur, lue par l'add-on : **
 
 ## Installation
 
-Par HACS : **HACS › menu ⋮ › Dépôts personnalisés**, ajoutez `https://github.com/Marlboro62/linky-tic-cards` (type **Tableau de bord**), puis installez **Cartes Linky TIC** et rechargez la page.
+1. Dans le **Marketplace** de Home Assistant (HACS avant la 2026.11), cherchez **Cartes Linky TIC** et installez-les.
+2. Rechargez la page (Ctrl + F5).
+
+Si les cartes n'apparaissent pas encore dans la recherche : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/linky-tic-cards`, type **Tableau de bord**.
 
 ## Utilisation
 
