@@ -16,7 +16,7 @@
 # Cartes Linky TIC
 
 [![Release](https://img.shields.io/github/v/release/Marlboro62/linky-tic-cards)](https://github.com/Marlboro62/linky-tic-cards/releases)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Licence](https://img.shields.io/github/license/Marlboro62/linky-tic-cards)](LICENSE)
 [![Home Assistant 2024.10+](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-41BDF5.svg)](https://www.home-assistant.io/)
 [![CI](https://img.shields.io/github/actions/workflow/status/Marlboro62/linky-tic-cards/release.yml?branch=main&label=CI)](https://github.com/Marlboro62/linky-tic-cards/actions/workflows/release.yml)
@@ -45,10 +45,8 @@ La carte **Ma journée** s'adapte à l'option du compteur, lue par l'add-on : **
 
 ## Installation
 
-1. Dans le **Marketplace** de Home Assistant (HACS avant la 2026.11), cherchez **Cartes Linky TIC** et installez-les.
+1. Dans le **Marketplace** de Home Assistant (appelé HACS avant la version 2026.11), cherchez **Cartes Linky TIC** et installez-les.
 2. Rechargez la page (Ctrl + F5).
-
-Si les cartes n'apparaissent pas encore dans la recherche : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/linky-tic-cards`, type **Tableau de bord**.
 
 ## Utilisation
 
